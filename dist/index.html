@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
   <title>Kharcha — Expense Tracker</title>
 </head>
 <body>
@@ -27,6 +27,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a class="nav-item active" href="#dashboard"><span>⌂</span> Dashboard</a>
+        <a class="nav-item" href="#budgeting"><span>◫</span> Budgeting</a>
         <a class="nav-item" href="#transactions"><span>↕</span> Transactions</a>
         <a class="nav-item" href="#insights"><span>◔</span> Insights</a>
       </nav>
@@ -53,6 +54,7 @@
         </div>
       </header>
 
+      <div id="dashboardView">
       <section id="dashboard" class="balance-card" aria-labelledby="balanceTitle">
         <div class="balance-copy">
           <p class="card-label" id="balanceTitle">AVAILABLE THIS MONTH</p>
@@ -100,11 +102,21 @@
         </div>
         <div class="transaction-list" id="transactionList"></div>
       </section>
+      </div>
+
+      <section id="budgeting" class="budgeting-page" hidden aria-labelledby="budgetingTitle">
+        <div class="panel-heading budget-heading"><div><p class="card-label">SALARY PLAN</p><h2 id="budgetingTitle">Your monthly budget</h2><p class="form-help">Based on this month's salary only. Carried-forward and added money do not change the split.</p></div><button class="budget-eye" id="budgetVisibilityBtn" type="button" aria-label="Show budget amounts" aria-pressed="false">Show amounts</button></div>
+        <div class="budget-layout">
+          <article class="panel budget-chart-panel"><p class="card-label">SUGGESTED DIVISION</p><div class="budget-donut" id="budgetDonut" role="img" aria-label="Budget split"><div><span>Monthly salary</span><strong id="budgetSalaryValue">••••</strong></div></div><p class="budget-note" id="budgetRaiseNote"></p><p class="budget-note" id="budgetWarning" role="status" hidden></p><form id="essentialsForm" class="essentials-form" hidden><label>Estimated essential costs this month (₹)<input id="essentialsInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Food, commute, bills, health"></label><button class="secondary-btn" type="submit">Save estimate</button></form></article>
+          <article class="panel budget-breakdown"><p class="card-label">WHERE YOUR SALARY GOES</p><div id="budgetBuckets"></div></article>
+        </div>
+        <article class="panel emi-panel"><div class="panel-heading"><div><p class="card-label">OPTIONAL PLANNING</p><h3>Wants EMI</h3></div></div><p class="form-help">Plan a future purchase or track a current EMI. The ratio adjusts with the monthly payment: it reduces other Wants and the future-money target. Record actual payments as expenses separately.</p><form id="emiForm" class="emi-form"><label>For what?<input id="emiNote" type="text" maxlength="60" placeholder="e.g. Laptop" required></label><label>Monthly payment (₹)<input id="emiAmount" type="number" min="0.01" step="0.01" inputmode="decimal" required></label><label>Starts<input id="emiStart" type="month" required></label><label>Months<input id="emiDuration" type="number" min="1" max="120" step="1" inputmode="numeric" value="12" required></label><button class="primary-btn" type="submit">Add EMI</button></form><div class="emi-list" id="emiList"></div></article>
+      </section>
     </main>
   </div>
 
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-    <a href="#dashboard"><span>⌂</span>Home</a><a href="#insights"><span>◔</span>Insights</a><button id="mobileAddBtn" aria-label="Add expense">+</button><a href="#transactions"><span>↕</span>Expenses</a><button id="mobileVoiceBtn"><span>●</span>Voice</button>
+    <a href="#dashboard"><span>⌂</span>Home</a><a href="#budgeting"><span>◫</span>Budget</a><button id="mobileAddBtn" aria-label="Add expense">+</button><a href="#transactions"><span>↕</span>Expenses</a><button id="mobileVoiceBtn"><span>●</span>Voice</button>
   </nav>
 
   <dialog id="expenseDialog" class="dialog">
@@ -167,6 +179,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="update-banner" id="updateBanner" role="status" hidden><span>A new version of Kharcha is ready.</span><button id="reloadAppBtn" type="button">Reload app</button></div>
-  <script src="app.js?v=13" defer></script>
+  <script src="app.js?v=14" defer></script>
 </body>
 </html>

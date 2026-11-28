@@ -24,7 +24,7 @@ export async function createCloudSync(callbacks) {
     const write = async () => {
       callbacks.onStatus('syncing');
       try {
-        await setDoc(ledgerRef(currentUser), { salaries:data.salaries || {}, expenses:data.expenses || [], additions:data.additions || [], updatedAt:serverTimestamp() });
+        await setDoc(ledgerRef(currentUser), { salaries:data.salaries || {}, expenses:data.expenses || [], additions:data.additions || [], emis:data.emis || [], essentialCosts:data.essentialCosts || {}, updatedAt:serverTimestamp() });
         callbacks.onStatus('synced');
         return true;
       } catch (error) {
@@ -103,7 +103,9 @@ function normalizeSyncData(data) {
   const salaries = source.salaries && typeof source.salaries === 'object' ? source.salaries : {};
   const expenses = Array.isArray(source.expenses) ? source.expenses : [];
   const additions = Array.isArray(source.additions) ? source.additions : [];
-  return { salaries, expenses, additions };
+  const emis = Array.isArray(source.emis) ? source.emis : [];
+  const essentialCosts = source.essentialCosts && typeof source.essentialCosts === 'object' ? source.essentialCosts : {};
+  return { salaries, expenses, additions, emis, essentialCosts };
 }
 
 function mergeLedgers(local, remote) {
@@ -125,7 +127,14 @@ function mergeLedgers(local, remote) {
   (local.additions || []).forEach(item => {
     if (item && typeof item === 'object' && item.id && !additionsById.has(item.id)) additionsById.set(item.id, item);
   });
-  return { salaries, expenses: [...byId.values()], additions: [...additionsById.values()] };
+  const emisById = new Map();
+  (remote.emis || []).forEach(item => {
+    if (item && typeof item === 'object' && item.id) emisById.set(item.id, item);
+  });
+  (local.emis || []).forEach(item => {
+    if (item && typeof item === 'object' && item.id && !emisById.has(item.id)) emisById.set(item.id, item);
+  });
+  return { salaries, expenses: [...byId.values()], additions: [...additionsById.values()], emis: [...emisById.values()], essentialCosts: { ...(local.essentialCosts || {}), ...(remote.essentialCosts || {}) } };
 }
 
 function friendlyError(error) {
